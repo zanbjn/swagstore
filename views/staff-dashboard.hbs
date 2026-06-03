@@ -1,0 +1,126 @@
+<div class="page-container staff-page">
+  <div class="page-header order-header">
+    <div>
+      <a href="/" class="back-link">Back to Shop</a>
+      <h1 class="page-title">Staff Dashboard</h1>
+      <p class="page-subtitle">Manage products and create orders for customers.</p>
+    </div>
+    <div class="page-metrics">
+      <span class="pill pill-active">{{products.length}} products</span>
+      <span class="pill">{{orders.length}} orders</span>
+    </div>
+  </div>
+
+  {{#if successMessage}}
+  <div class="alert alert-success">{{successMessage}}</div>
+  {{/if}}
+
+  <section class="staff-section">
+    <div class="section-heading">
+      <h2 class="items-title">Products</h2>
+      <span class="section-note">CRUD</span>
+    </div>
+
+    <div class="staff-table-wrap">
+      <table class="staff-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each products}}
+          <tr>
+            <td>{{name}}</td>
+            <td>{{category}}</td>
+            <td>{{type}}</td>
+            <td>${{price}}</td>
+            <td class="staff-actions">
+              <a href="/staff/products/{{id}}/edit" class="btn-ghost btn-small">Edit</a>
+              <form method="POST" action="/staff/products/{{id}}/delete">
+                <button type="submit" class="btn-ghost btn-small danger-link">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="staff-grid">
+    <form method="POST" action="/staff/products" class="form-section">
+      <h2 class="form-section-title">Add Product</h2>
+      {{#if productError}}<div class="alert alert-error">{{productError}}</div>{{/if}}
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input class="form-input" name="name" value="{{productForm.name}}" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Price</label>
+          <input class="form-input" name="price" type="number" min="0.01" step="0.01" value="{{productForm.price}}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Badge</label>
+          <input class="form-input" name="badge" value="{{productForm.badge}}" placeholder="New">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <input class="form-input" name="category" value="{{productForm.category}}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type</label>
+          <input class="form-input" name="type" value="{{productForm.type}}" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Image URL</label>
+        <input class="form-input" name="image" value="{{productForm.image}}" placeholder="/images/backpack.svg" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input form-textarea" name="desc" required>{{productForm.desc}}</textarea>
+      </div>
+      <button class="btn-primary btn-full" type="submit">Create Product</button>
+    </form>
+
+    <form method="POST" action="/staff/orders" class="form-section">
+      <h2 class="form-section-title">Order For Customer</h2>
+      {{#if orderError}}<div class="alert alert-error">{{orderError}}</div>{{/if}}
+      <div class="form-group">
+        <label class="form-label">Customer Name</label>
+        <input class="form-input" name="customerName" value="{{orderForm.customerName}}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Customer Email</label>
+        <input class="form-input" type="email" name="customerEmail" list="customer-emails" value="{{orderForm.customerEmail}}" required>
+        <datalist id="customer-emails">
+          {{#each customers}}
+          <option value="{{email}}">{{name}}</option>
+          {{/each}}
+        </datalist>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Shipping Address</label>
+        <textarea class="form-input form-textarea" name="customerAddress" required>{{orderForm.customerAddress}}</textarea>
+      </div>
+
+      <div class="staff-product-picker">
+        {{#each products}}
+        <label class="staff-pick-row">
+          <span>{{name}}</span>
+          <input class="qty-input" type="number" min="0" max="99" name="qty_{{id}}" value="0">
+        </label>
+        {{/each}}
+      </div>
+      <button class="btn-primary btn-full" type="submit">Create Order</button>
+    </form>
+  </section>
+</div>

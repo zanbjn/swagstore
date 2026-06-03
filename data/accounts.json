@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1001,
+    "name": "Staff Demo",
+    "email": "staff@swagstore.test",
+    "address": "SwagStore Office",
+    "passwordHash": "dfd48f36338aa36228ebb9e204bba6b4e18db0b623e25c458901edc831fb18e9",
+    "role": "staff",
+    "createdAt": "2026-06-03T00:00:00.000Z"
+  }
+]
